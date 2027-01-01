@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Sprouts has moved</title>
+<script>
+// Word Sprouts moved to Cloudflare Pages on 2027-01-01. Progress lives in this address's own storage, so it is
+// carried to the new address in the link (#move=...); the app there takes it only if it has none yet.
+(function () {
+  var to = 'https://word-sprouts-1ed.pages.dev/', d = {}, any = false;
+  [['prof', 'ws-prof'], ['prog', 'ws-prog'], ['coach', 'ws-coach']].forEach(function (p) {
+    try { var v = localStorage.getItem(p[1]); if (v != null) { d[p[0]] = JSON.parse(v); any = true } } catch (e) {} // one bad key doesn't lose the rest
+  });
+  try {
+    if (any) to += '#move=' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch (e) {}
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://word-sprouts-1ed.pages.dev/"></noscript>
+<link rel="canonical" href="https://word-sprouts-1ed.pages.dev/">
+</head>
+<body style="font:20px system-ui,sans-serif;text-align:center;padding:60px 20px;background:#eef6ff;color:#3a3456">
+<p style="font-size:60px;margin:0">🌱</p><h1>Word Sprouts has moved</h1>
+<p><a href="https://word-sprouts-1ed.pages.dev/" style="color:#5a3fc0">Open Word Sprouts at its new address</a></p>
+<p style="font-size:15px">If you added it to your Home Screen, delete that icon and add the new address instead.</p>
+</body></html>
